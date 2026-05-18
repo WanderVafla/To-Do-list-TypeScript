@@ -30,7 +30,9 @@ if (!dateInput || !overdueDiv) {
 // Set minimal date for input calendar
 dateInput.min = getCurrentDate()
 
-overdueDiv.addEventListener('click', () => overdueDiv.classList.toggle(DOM_ELEMENT.OVERDUE_CONTAINER.class_name))
+overdueDiv.addEventListener('click', () =>
+  overdueDiv.classList.toggle(DOM_ELEMENT.OVERDUE_CONTAINER.class_name),
+)
 
 window.addEventListener('DOMContentLoaded', async () => {
   if (!categoriesElsContainer || !todosContainer || !templateTodo) {

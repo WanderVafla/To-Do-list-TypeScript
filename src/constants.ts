@@ -73,8 +73,8 @@ export const DOM_ELEMENT = {
     class_name: 'category-item-element',
   },
   OVERDUE_CONTAINER: {
-    class_name: 'overdue-message-hidden'
-  }
+    class_name: 'overdue-message-hidden',
+  },
 }
 
 export const COLOR = {
