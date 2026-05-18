@@ -48,7 +48,7 @@ if (
 openCategoriesButton.addEventListener('click', () => {
   if (!categoriesDialog.open) {
     closeAllDialogs()
-    categoriesDialog.show()
+    categoriesDialog.showModal()
     return
   }
   categoriesDialog.close()

@@ -11,12 +11,16 @@
     <main id="main">
       <h1>Web todolist app</h1>
       <div class="input-container">
-        <input id="todo-input" type="text" aria-label="Task name">
+        <div class="border-todo-input">
+          <input id="todo-input" type="text" placeholder="Write your task..." aria-label="Task name">
+        </div>
         <input id="todo-date-input" type="date" aria-label="Due date">
         <button id="add-todo-button" type="button">></button>
         <button id="open-categories-button" type="button" aria-label="Open categories">_</button>
       </div>
-      <div id="todo-elements"></div>
+      <div id="border-todo-elements">
+        <div id="todo-elements"></div>
+      </div>
       <button type="button" id="delete-all">Delete All</button>
     </main>
     <dialog id="categories-dialog">
@@ -25,17 +29,19 @@
         <button id="close-categories-button" type="button" aria-label="Close categories">x</button>
       </div>
       <div id="adding-container">
-        <input id="category-name-input" type="text" aria-label="Input category name">
+        <div class="border-todo-input">
+          <input id="category-name-input" type="text" placeholder="Name your category..." aria-label="Input category name">
+        </div>
 
         <div id="category-color-container">
         <input id="category-color-input" type="color" value="#ffffff" aria-label="Category color in hex">
           <input id="category-color-text" type="text" aria-label="Enter color in hex code">
         </div>
       </div>
-      <div id="categories-elements">
+      <div id="categories-elements" class="scroll-bar">
         </div>
     </dialog>
-    <dialog id="choice-category-dialog">
+    <dialog id="choice-category-dialog" class="scroll-bar">
       <button data-action="close" type="button">x</button>
       <div id="task-category-container"></div>
     </dialog>
@@ -48,7 +54,9 @@
             <input type="checkbox" name="task-checkbox">
             <span class="todo-element__text"></span>
           </label>
-          <button type="button" class="choice-task-category-button" data-action="choice-category"></button>
+          <button type="button" class="choice-task-category-button" data-action="choice-category">
+            <!-- <span></span> -->
+          </button>
           <p class="due-date"></p>
           <button type="button" data-action="remove">Remove</button>
         </div>

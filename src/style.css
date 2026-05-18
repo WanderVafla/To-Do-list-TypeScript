@@ -2,16 +2,28 @@ html,
 body {
   padding: 0;
   margin: 0;
+  background: var(--background-color);
 }
 
 :root {
-  --primary-color: black;
-  --second-color: white;
+  --primary-color: radial-gradient(circle, rgb(45, 40, 40), rgb(19, 18, 18));
+  --second-color: rgb(255, 248, 248);
   --help-color: gray;
-  --overdue-color: red;
-  --preoverdue-color: orange;
-  --soon-due-color: yellow;
-  --not-soon-due-color: green;
+  --overdue-color: radial-gradient(circle, red, rgb(199, 0, 0));
+  --overdue-color-background-glass: rgba(255, 0, 0, 0.289);
+  --preoverdue-color: radial-gradient(circle, orange, rgb(202, 133, 4));
+  --soon-due-color: radial-gradient(circle, yellow, rgb(206, 206, 0));
+  --not-soon-due-color: radial-gradient(
+    circle,
+    rgb(1, 192, 1),
+    rgb(26, 122, 26)
+  );
+
+  --background-color: linear-gradient(to bottom, #181e2c, #303c59, #181e2c);
+  --background-color-glass: #0c101a4f;
+  --border-color-glass: #6858808f;
+  --button-color: linear-gradient(to bottom, #393838, #322f2f, #393838);
+  --border-grandient: linear-gradient(to bottom right, #6766c5, #9757aa);
   --border-radius-standard: 10px;
 }
 * {
@@ -28,13 +40,13 @@ main {
   display: flex;
   flex-direction: column;
   width: 50%;
-  padding-top: 12rem;
-  padding-bottom: 15rem;
+  gap: 1.5em;
 }
 
 h1 {
   text-align: center;
   font-size: 50px;
+  color: var(--second-color);
 }
 
 p {
@@ -50,15 +62,80 @@ p {
   justify-content: center;
 }
 
-#todo-input,
-#category-name-input,
-.category-name-input {
+input:not(
+    input[type="date"],
+    input[type="checkbox"],
+    input[type="color"],
+    .category-color-text
+  ) {
+  position: relative;
+  background-color: #0c101a;
   display: flex;
-  border: 3px solid var(--help-color);
-  border-radius: 10px;
+  border: none;
+  outline: none;
+  border-radius: 1000px;
   width: 100%;
   height: 35px;
   font-size: large;
+  color: var(--second-color);
+  padding: 0 0.7rem;
+  justify-content: center;
+  align-items: center;
+}
+
+input[type="date"] {
+  background: var(--button-color);
+  color: var(--second-color);
+  outline: none;
+  border: #008cff solid 1px;
+  border-radius: 1000px;
+  padding: 1rem;
+}
+
+input[type="date"]:hover {
+  box-shadow: 0px 0px 30px #008cff;
+}
+
+input[type="date"]:open {
+  box-shadow: 0px 0px 30px #008cff;
+  border-color: #e100ff;
+}
+
+input[type="color"] {
+  height: 3rem;
+  width: 3rem;
+  background-color: transparent;
+  outline: none;
+  border: none;
+}
+
+input[type="color"]:open {
+  box-shadow: 0px 0px 30px #008cff;
+}
+
+.border-todo-input {
+  display: flex;
+  padding: 0.2em;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom right, #008cff, #e100ff);
+  border-radius: 30px;
+}
+.border-todo-input:focus-within {
+  box-shadow: 0px 0px 30px #008cff;
+}
+
+.scroll-bar {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #322f2f transparent;
+}
+
+#todo-input,
+#category-name-input {
+  height: 3rem;
+  font-size: 1.5rem;
 }
 
 #category-color-text,
@@ -72,23 +149,64 @@ p {
   letter-spacing: 3px;
 }
 
-input:focus {
-  border-color: var(--primary-color);
-}
-
 button {
-  border-radius: var(--border-radius-standard);
-  background-color: var(--primary-color);
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  min-width: 3rem;
+  min-height: 3rem;
+  border-radius: 1000px;
+  background: var(--button-color);
   color: var(--second-color);
   text-decoration: none;
+  border: none;
+  font-size: medium;
+  outline: none;
+}
+button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--border-grandient);
+  border-radius: 1000px;
+  z-index: -1;
+}
+
+button:hover {
+  box-shadow: 1px 0 30px #008cff;
+  z-index: 0;
+}
+
+button[data-action="choice-category"] {
+  max-width: 20rem;
+  display: inline-block;
+  vertical-align: middle;
+  overflow: hidden;
+  white-space: nowrap;
+  word-break: break-all;
+  text-overflow: ellipsis;
+}
+
+#border-todo-elements {
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom right, #008cff, #e100ff);
+  border-radius: 35px;
+  box-shadow: 35px 20px 100px #008cff;
 }
 
 #todo-elements {
+  padding: 1em 1em;
   display: flex;
-  gap: 5px;
+  margin: 0.3rem;
+  justify-content: center;
   flex-direction: column;
-  padding: 5px;
-  border: 5px solid var(--help-color);
+  gap: 1em;
+  background: var(--background-color);
   border-radius: 30px;
 }
 
@@ -96,38 +214,54 @@ button {
   display: none;
 }
 
+.border-todo-element {
+  border-radius: 37px;
+  position: relative;
+  padding: 3px;
+}
+
 .todo-element {
   display: flex;
-  padding: 5px;
+  padding: 0.4em;
   /* margin for change border size */
-  margin: 0.3rem;
-  min-height: 30px;
-  max-height: 50px;
-  background-color: var(--primary-color);
+  margin: 0.2rem;
+  min-height: 3rem;
+  max-height: 3rem;
+  background: var(--primary-color);
   color: var(--second-color);
-  font-size: large;
-  justify-content: space-between;
+  font-size: 1.3rem;
+
+  border-radius: 30px;
+  gap: 0.5rem;
+}
+
+.due-date {
+  min-width: 2rem;
+  align-content: center;
+}
+
+.todo-element > button {
+  min-width: 6rem;
 }
 
 .todo-element__label {
   align-content: center;
   max-width: 500px;
-  flex: 1;
+  flex: 3;
 }
 
-.border-todo-element {
-  border-radius: var(--border-radius-standard);
-  position: relative;
-  padding: 3px;
+.choice-task-category-button {
+  flex: 1;
 }
 
 #overdue-message {
   padding: 1rem 2rem;
   display: flex;
-  background-color: var(--overdue-color);
+  background: var(--overdue-color-background-glass);
+  backdrop-filter: blur(5px);
   color: var(--second-color);
   white-space: pre-line;
-  border: 3px solid var(--help-color);
+  border: 2px solid var(--help-color);
   border-radius: 10px;
   font-size: large;
   font-weight: 700;
@@ -139,32 +273,32 @@ button {
 }
 
 .todo-element[data-completed="true"] {
-  background-color: var(--help-color);
+  background: #181e2c;
+}
+
+.todo-element[data-completed="true"] button {
+  background: var(--help-color);
 }
 
 .todo-element[data-completed="true"] .todo-element__text {
   text-decoration: line-through;
 }
 
-.todo-element[data-completed="true"] button[data-action="remove"] {
-  background-color: var(--help-color);
-}
-
 .todo-element[data-urgency="critical"] {
-  background-color: var(--overdue-color);
+  background: var(--overdue-color);
 }
 
 .todo-element[data-urgency="high"] {
-  background-color: var(--preoverdue-color);
+  background: var(--preoverdue-color);
 }
 
 .todo-element[data-urgency="medium"] {
-  background-color: var(--soon-due-color);
+  background: var(--soon-due-color);
   color: var(--primary-color);
 }
 
 .todo-element[data-urgency="low"] {
-  background-color: var(--not-soon-due-color);
+  background: var(--not-soon-due-color);
 }
 
 #delete-all {
@@ -177,6 +311,16 @@ button {
   align-self: center;
   flex-direction: column;
   width: 50em;
+  background: var(--background-color-glass);
+  backdrop-filter: blur(16px);
+  border-radius: 30px;
+  border-color: var(--border-color-glass);
+  border-width: 1px;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px);
 }
 
 #categories-dialog-buttons-container {
@@ -228,7 +372,7 @@ button {
 
 .buttons-action-category {
   display: flex;
-  justify-content: center;
+  gap: 0.5rem;
 }
 
 #category-color-container {
@@ -273,7 +417,11 @@ button {
   display: flex;
   align-self: center;
   flex-direction: column;
-  border-radius: var(--border-radius-standard);
+  background: var(--background-color-glass);
+  backdrop-filter: blur(16px);
+  border-radius: 30px;
+  border-color: var(--border-color-glass);
+  border-width: 1px;
 }
 
 #task-category-container {
