@@ -29,6 +29,7 @@ body {
   --shandow-box-color: #007cff;
   --main-help-color: #008cff;
   --second-help-color: #e100ff;
+  --scroll-color: #322f2f;
 }
 * {
   font-family: Helvetica, Arial, sans-serif;
@@ -132,7 +133,7 @@ input[type="color"]:open {
 .scroll-bar {
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #322f2f transparent;
+  scrollbar-color: var(--scroll-color) transparent;
 }
 
 #todo-input,
@@ -179,7 +180,7 @@ button::before {
 }
 
 button:hover {
-  box-shadow: 1px 0 30px #008cff;
+  box-shadow: 1px 0 30px var(--shandow-box-color);
   z-index: 0;
 }
 
