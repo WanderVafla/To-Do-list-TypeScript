@@ -1,76 +1,92 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/todo.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Web todolist project</title>
-  </head>
-  <body>
-    <p id="overdue-message"></p>
-    <main id="main">
-      <h1>Web todolist app</h1>
-      <div class="input-container">
-        <input id="todo-input" type="text" aria-label="Task name">
-        <input id="todo-date-input" type="date" aria-label="Due date">
-        <button id="add-todo-button" type="button">></button>
-        <button id="open-categories-button" type="button" aria-label="Open categories">_</button>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/todo.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web todolist project</title>
+</head>
+
+<body>
+  <p id="overdue-message" class="overdue-message-hidden">
+  </p>
+  <main id="main">
+    <h1>Web todolist app</h1>
+    <div class="input-container">
+      <div class="border-todo-input">
+        <input id="todo-input" type="text" placeholder="Write your task..." aria-label="Task name">
       </div>
+      <input id="todo-date-input" type="date" aria-label="Due date">
+      <button id="add-todo-button" type="button">></button>
+      <button id="open-categories-button" type="button" aria-label="Open categories">
+        _
+      </button>
+    </div>
+    <div id="border-todo-elements">
       <div id="todo-elements"></div>
-      <button type="button" id="delete-all">Delete All</button>
-    </main>
-    <dialog id="categories-dialog">
-      <div id="categories-dialog-buttons-container">
-        <button id="add-category-button" type="button" aria-label="Add categories">+</button>
-        <button id="close-categories-button" type="button" aria-label="Close categories">x</button>
+    </div>
+    <button type="button" id="delete-all">Delete All</button>
+  </main>
+  <dialog id="categories-dialog">
+    <div id="categories-dialog-buttons-container">
+      <button id="add-category-button" type="button" aria-label="Add categories">
+        +
+      </button>
+      <button id="close-categories-button" type="button" aria-label="Close categories">
+        x
+      </button>
+    </div>
+    <div id="adding-container">
+      <div class="border-todo-input">
+        <input id="category-name-input" type="text" placeholder="Name your category..."
+          aria-label="Input category name">
       </div>
-      <div id="adding-container">
-        <input id="category-name-input" type="text" aria-label="Input category name">
 
-        <div id="category-color-container">
+      <div id="category-color-container">
         <input id="category-color-input" type="color" value="#ffffff" aria-label="Category color in hex">
-          <input id="category-color-text" type="text" aria-label="Enter color in hex code">
-        </div>
+        <input id="category-color-text" type="text" aria-label="Enter color in hex code">
       </div>
-      <div id="categories-elements">
-        </div>
-    </dialog>
-    <dialog id="choice-category-dialog">
-      <button data-action="close" type="button">x</button>
-      <div id="task-category-container"></div>
-    </dialog>
+    </div>
+    <div id="categories-elements" class="scroll-bar"></div>
+  </dialog>
+  <dialog id="choice-category-dialog" class="scroll-bar">
+    <button data-action="close" type="button">x</button>
+    <div id="task-category-container"></div>
+  </dialog>
 
-    <template id="todo-template">
-      <div class="border-todo-element">
+  <template id="todo-template">
+    <div class="border-todo-element">
       <div class="todo-element">
+        <label class="todo-element__label">
+          <input type="checkbox" name="task-checkbox">
+          <span class="todo-element__text"></span>
+        </label>
+        <button type="button" class="choice-task-category-button" data-action="choice-category">
+        </button>
+        <p class="due-date"></p>
+        <button type="button" data-action="remove">Remove</button>
+      </div>
+    </div>
+  </template>
 
-          <label class="todo-element__label">
-            <input type="checkbox" name="task-checkbox">
-            <span class="todo-element__text"></span>
-          </label>
-          <button type="button" class="choice-task-category-button" data-action="choice-category"></button>
-          <p class="due-date"></p>
-          <button type="button" data-action="remove">Remove</button>
+  <template id="category-element-template">
+    <span class="category-element">
+      <p class="category-name"></p>
+      <div class="edit-container">
+        <div class="color-picker">
+          <input class="category-color-text" type="text" aria-label="Enter new color in hex code">
+          <input class="category-color-input" type="color" aria-label="Category color in hex">
         </div>
-        </div>
-      </template>
-      
-    <template id="category-element-template">
-      <span class="category-element">
-        <p class="category-name"></p>
-        <div class="edit-container">
-          <div class="color-picker">
-            <input class="category-color-text" type="text" aria-label="Enter new color in hex code">
-            <input class="category-color-input" type="color" aria-label="Category color in hex">
-          </div>
-          <input class="category-name-input" type="text" aria-label="rename category">
-        </div>
-        <span class="buttons-action-category">
-          <button data-action="edit" type="button">edit</button>
-          <button data-action="remove-category" type="button">remove</button>
-        </span>
+        <input class="category-name-input" type="text" aria-label="rename category">
+      </div>
+      <span class="buttons-action-category">
+        <button data-action="edit" type="button">edit</button>
+        <button data-action="remove-category" type="button">remove</button>
       </span>
-    </template>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+    </span>
+  </template>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
 </html>

@@ -1,6 +1,6 @@
 import './style.css'
 
-import { ERRORS, LOG_MESSAGE } from './constants'
+import { DOM_ELEMENT, ERRORS, LOG_MESSAGE } from './constants'
 import { createCategoryEle, createTaskEl } from './elements'
 import {
   categories,
@@ -17,15 +17,22 @@ import './categoriesEventsHandler'
 import {
   categoriesElsContainer,
   dateInput,
+  overdueContainer,
   templateTodo,
   todosContainer,
 } from './DOMElements'
 
-if (!dateInput) {
+const overdueDiv = overdueContainer
+
+if (!dateInput || !overdueDiv) {
   throw new Error(ERRORS.DOM.RootNotFound)
 }
 // Set minimal date for input calendar
 dateInput.min = getCurrentDate()
+
+overdueDiv.addEventListener('click', () =>
+  overdueDiv.classList.toggle(DOM_ELEMENT.OVERDUE_CONTAINER.class_name),
+)
 
 window.addEventListener('DOMContentLoaded', async () => {
   if (!categoriesElsContainer || !todosContainer || !templateTodo) {

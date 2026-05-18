@@ -48,7 +48,7 @@ if (
 openCategoriesButton.addEventListener('click', () => {
   if (!categoriesDialog.open) {
     closeAllDialogs()
-    categoriesDialog.show()
+    categoriesDialog.showModal()
     return
   }
   categoriesDialog.close()
@@ -163,6 +163,7 @@ categoriesElsContainer.addEventListener('click', (event) => {
       setParametersEditContainer(parent, colorParent)
       return
     }
+    target.textContent = TEXT_BUTTONS.editButton
     setParamenterFromEditToParent(parent)
     return
   }

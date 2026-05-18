@@ -31,3 +31,37 @@ This repo includes three [GitHub actions](https://docs.github.com/en/actions) :
 
 - One to automatically deploy the project to GitHub pages. This workflow executes on each commit in the main branch. **You must update the `base` field in the [vite.config.ts](./vite.config.ts) file to your repository name for this to work !!! And activate GitHub pages source to `GitHub Actions` in your repository settings**.
 - One to check the code formatting, linting and types, this one executes on pull requests.
+
+## Features
+
+### Task Management
+
+- **Create & Delete:** Add new tasks, remove individual items, or clear the entire list with a single action.
+
+- **Due Dates:** Assign specific deadlines to tasks to track completion timelines.
+
+- **Dynamic Priority Coloring:** Task status is visually indicated based on the proximity of the due date:
+
+    | Time Remaining | StatusVisual | Indicator |
+    | --- | --- | --- |
+    | Less than 1 day | Critical | Red |
+    | 1 - 2 days | High | Orange |
+    | 2 - 4 days | Medium | Yellow |
+    | More than 4 days | Low | Green |
+
+### Categorization System
+
+- **Custom Categories:** Create unique categories with customizable names and colors.
+
+- **Dynamic UI Feedback:**
+  - Tasks display a border color matching their assigned category.
+
+  - **Multi-Category Support:** If a task is associated with multiple categories, the border renders as a color gradient of all associated category colors.
+
+- **Category Management:** Modify existing category names and colors at any time; changes propagate across all associated tasks.
+
+### Data Persistence & Integration
+
+- **[REST API](https://www.freecodecamp.org/news/learn-rest-apis-javascript-project/#heading-how-to-make-requests-with-rest-apis) Integration:** Full synchronization with a backend database.
+
+- **[Persistent Storage](https://swagger.todos.in.jt-lab.ch/):** All tasks, categories, and their associations are saved and retrieved via API calls to ensure data consistency across sessions.
