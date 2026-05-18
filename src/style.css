@@ -18,6 +18,7 @@ body {
     rgb(1, 192, 1),
     rgb(26, 122, 26)
   );
+  --task-done-color: rgb(76, 72, 72);
 
   --background-color: linear-gradient(to bottom, #181e2c, #303c59, #181e2c);
   --background-color-glass: #0c101a4f;
@@ -277,7 +278,7 @@ button[data-action="choice-category"] {
 }
 
 .todo-element[data-completed="true"] {
-  background: #181e2c;
+  background: var(--task-done-color);
 }
 
 .todo-element[data-completed="true"] button {
