@@ -17,6 +17,7 @@ import {
 } from './constants'
 import {
   choiceCategoryDialog,
+  overdueContainer,
   templateTodo,
   todosContainer,
 } from './DOMElements'
@@ -35,9 +36,6 @@ import type {
   TaskPostType,
 } from './types'
 import { getDaysDueDiff } from './utils'
-
-const overdueContainer =
-  document.querySelector<HTMLParagraphElement>('#overdue-message')
 
 /* 
   A current day and month should always be in a two-digit format: 

@@ -10,3 +10,6 @@ export const categoriesElsContainer = document.querySelector<HTMLDivElement>(
 )
 export const templateTodo =
   document.querySelector<HTMLTemplateElement>('#todo-template')
+
+export const overdueContainer =
+  document.querySelector<HTMLParagraphElement>('#overdue-message')

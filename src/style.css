@@ -74,7 +74,6 @@ input:not(
     input[type="color"],
     .category-color-text
   ) {
-  position: relative;
   background-color: #0c101a;
   display: flex;
   border: none;
@@ -272,9 +271,15 @@ button[data-action="choice-category"] {
   font-weight: 700;
   width: 60rem;
   position: absolute;
+  z-index: 1;
 }
 #overdue-message:empty {
   display: none;
+}
+
+.overdue-message-hidden {
+  max-height: 3rem;
+  overflow: hidden;
 }
 
 .todo-element[data-completed="true"] {

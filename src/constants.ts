@@ -72,6 +72,9 @@ export const DOM_ELEMENT = {
   TODO_CHOICE_CATEGORY: {
     class_name: 'category-item-element',
   },
+  OVERDUE_CONTAINER: {
+    class_name: 'overdue-message-hidden'
+  }
 }
 
 export const COLOR = {
