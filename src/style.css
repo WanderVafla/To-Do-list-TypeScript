@@ -234,6 +234,7 @@ button[data-action="choice-category"] {
   background: var(--primary-color);
   color: var(--second-color);
   font-size: 1.3rem;
+  justify-content: space-between;
 
   border-radius: 30px;
   gap: 0.5rem;
